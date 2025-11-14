@@ -40,9 +40,12 @@ function App() {
 		setUserInput("");
 
 		try {
-			const response = await axios.post("https://lakshya-rag.up.railway.app/ask", {
-				question: userInput.trim(),
-			});
+			const response = await axios.post(
+				`${import.meta.env.VITE_BACKEND_URL}/ask`,
+				{
+					question: userInput.trim(),
+				}
+			);
 
 			const answer = response.data.answer;
 
